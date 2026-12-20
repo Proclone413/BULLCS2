@@ -78,10 +78,10 @@
     </div>
 
     <h2>🔫 CS2 Skin Tapper</h2>
-    <div class="balance"><span id="coins">0</span> 💰</div>
+    <div class="balance"><span id="coins">1000000</span> 💰</div>
 
     <div class="tap-btn" id="tapBtn">📦</div>
-    <div class="energy">Energiya: <span id="energy">100</span> / 100</div>
+    <div class="energy">Energiya: <span id="energy">1000000</span> / 1000000</div>
 
     <div class="shop">
         <h3>🛒 Skin Do'koni</h3>
@@ -126,7 +126,7 @@
         }
 
         let state = freshState();
-        let energy = 100;
+        let energy = 1000000;
         let lastTapAt = 0;
 
         async function loadState() {
@@ -214,8 +214,8 @@
             if (energy <= 0) return;
 
             lastTapAt = now;
-            energy -= 1;
-            state.clicks += 1;
+            energy -= 100;
+            state.clicks += 100;
             state.sig = await computeSig(state.clicks, state.spent, state.sessionId);
             saveState();
             setIntegrity('OK', '#4ade80');
@@ -224,8 +224,8 @@
         });
 
         setInterval(() => {
-            if (energy < 100) {
-                energy += 1;
+            if (energy < 10000) {
+                energy += 100;
                 document.getElementById('energy').innerText = energy;
             }
         }, 1000);
