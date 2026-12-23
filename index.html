@@ -95,6 +95,23 @@
         .btn-sell { background:rgba(255,70,85,0.15); color:var(--red); border:1px solid rgba(255,70,85,0.3); padding:5px 8px; border-radius:6px; font-size:9.5px; font-weight:800; cursor:pointer; }
 
         .box-panel { background:var(--bg-sec); border:1px solid var(--border); border-radius:14px; padding:14px 12px; text-align:center; margin-bottom:12px; }
+        .profile-top { display:flex; align-items:center; gap:12px; text-align:left; margin-bottom:12px; }
+        .avatar-wrap { position:relative; width:64px; height:64px; flex-shrink:0; }
+        .avatar-img {
+            width:64px; height:64px; border-radius:16px; object-fit:cover;
+            background:var(--card); border:2px solid rgba(245,158,11,0.55);
+            display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:900; color:var(--accent);
+            overflow:hidden;
+        }
+        .avatar-img img { width:100%; height:100%; object-fit:cover; }
+        .avatar-edit-btn {
+            position:absolute; right:-4px; bottom:-4px; width:24px; height:24px; border-radius:8px;
+            background:var(--accent); color:#000; border:2px solid var(--bg-sec);
+            font-size:12px; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center;
+        }
+        .nick-row { display:flex; gap:6px; margin-top:6px; }
+        .nick-save-btn { background:var(--card); color:var(--text); border:1px solid var(--border); padding:0 12px; border-radius:10px; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap; }
+
         .transfer-list { display:flex; flex-direction:column; gap:8px; margin-top:10px; text-align:left; }
         .transfer-row { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-size:11px; }
 
@@ -142,10 +159,44 @@
         .tg-link { color:var(--accent); font-weight:800; text-decoration:none; border-bottom:1px dashed var(--accent); }
 
         .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:400; align-items:center; justify-content:center; padding:14px; }
-        .modal.open { display:flex; }
-        .modal-card { background:var(--bg-sec); border:1px solid var(--border); border-radius:16px; padding:16px; width:100%; max-width:520px; max-height:86vh; overflow-y:auto; text-align:center; }
+        .modal.open { display:flex; touch-action:none; }
+        .modal-card { background:var(--bg-sec); border:1px solid var(--border); border-radius:16px; padding:16px; width:100%; max-width:520px; max-height:86vh; overflow-y:auto; text-align:center; touch-action:pan-y; }
+        .modal-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; text-align:left; margin-bottom:8px; }
+        .modal-x { background:var(--card); color:var(--text); border:1px solid var(--border); width:32px; height:32px; border-radius:8px; font-size:15px; font-weight:800; cursor:pointer; flex-shrink:0; }
         .peek-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:10px 0 14px; text-align:left; }
         @media(min-width:600px){ .peek-grid{ grid-template-columns:repeat(3,1fr); } }
+
+        .cert-card {
+            background:linear-gradient(165deg, #171529, #0e0d1b); color:#fff;
+            border:2px solid rgba(59,130,246,0.75); border-radius:18px; padding:18px;
+            width:100%; max-width:420px; position:relative; overflow:hidden; touch-action:none;
+            box-shadow:0 22px 55px rgba(0,0,0,0.68);
+        }
+        .cert-head {
+            display:flex; justify-content:space-between; align-items:center; gap:8px;
+            padding-right:40px; border-bottom:1px solid rgba(59,130,246,0.35);
+            padding-bottom:10px; margin-bottom:10px;
+        }
+        .cert-x {
+            position:absolute; top:14px; right:14px;
+            background:rgba(28,27,44,0.95); color:#fff;
+            border:1px solid rgba(96,165,250,0.55); width:32px; height:32px;
+            border-radius:8px; font-size:15px; font-weight:800; cursor:pointer; z-index:5;
+        }
+        .cert-code { font-size:9.5px; font-weight:800; color:#93c5fd; letter-spacing:0.8px; background:rgba(59,130,246,0.16); padding:5px 9px; border-radius:7px; border:1px solid rgba(59,130,246,0.45); white-space:nowrap; }
+        .cert-body { font-size:11.5px; color:#e2e8f0; line-height:1.55; margin-bottom:12px; }
+        .blue-stamp-wrap { display:flex; justify-content:center; align-items:center; margin:10px 0 12px; }
+        .blue-stamp {
+            width:146px; height:146px; border-radius:50%; border:4px double rgba(37,99,235,0.95);
+            outline:2px dashed rgba(96,165,250,0.75); outline-offset:-10px; color:#60a5fa; background:rgba(37,99,235,0.12);
+            display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+            transform:none; font-weight:900; box-shadow:inset 0 0 20px rgba(59,130,246,0.28), 0 0 24px rgba(37,99,235,0.22);
+        }
+        .blue-stamp b { font-size:10px; letter-spacing:1.2px; color:#93c5fd; }
+        .blue-stamp span { font-size:15px; margin:4px 0; color:#ffffff; letter-spacing:0.8px; }
+        .blue-stamp small { font-size:9px; color:#bfdbfe; letter-spacing:0.8px; }
+        .cert-tg { background:rgba(59,130,246,0.14); border:1px solid rgba(96,165,250,0.45); border-radius:11px; padding:12px; font-size:12px; text-align:center; margin-bottom:6px; line-height:1.5; }
+        .cert-reset-link { display:inline-block; margin-top:6px; font-size:11px; color:#93c5fd; background:none; border:none; text-decoration:underline; cursor:pointer; width:100%; text-align:center; }
 
         #toast { position:fixed; top:66px; left:50%; transform:translateX(-50%) translateY(-20px); background:var(--green); color:#000; padding:9px 16px; border-radius:10px; font-weight:800; font-size:11px; opacity:0; pointer-events:none; transition:0.3s; z-index:500; white-space:nowrap; }
         #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
@@ -172,12 +223,12 @@
             <div class="logo">BULL<span>CS2</span></div>
             <button class="drawer-close" onclick="toggleDrawer(false)">✕</button>
         </div>
+        <button class="d-btn" id="nav-profile" onclick="goTab('profile')"><span class="ico">👤</span><span id="n-profile"></span></button>
         <button class="d-btn active" id="nav-market" onclick="goTab('market')"><span class="ico">🛒</span><span id="n-market"></span></button>
         <button class="d-btn" id="nav-cases" onclick="goTab('cases')"><span class="ico">📦</span><span id="n-cases"></span></button>
         <button class="d-btn" id="nav-upgrade" onclick="goTab('upgrade')"><span class="ico">⚡</span><span id="n-upgrade"></span></button>
         <button class="d-btn" id="nav-contract" onclick="goTab('contract')"><span class="ico">📜</span><span id="n-contract"></span></button>
         <button class="d-btn" id="nav-inv" onclick="goTab('inv')"><span class="ico">🎒</span><span id="n-inv"></span></button>
-        <button class="d-btn" id="nav-profile" onclick="goTab('profile')"><span class="ico">👤</span><span id="n-profile"></span></button>
     </aside>
 
     <div class="container">
@@ -253,7 +304,7 @@
             <div class="box-panel" style="margin-top:14px;">
                 <div class="sec-title" style="font-size:13px; margin-bottom:4px;">CS2 ID o'tkazmalar navbati (lokal)</div>
                 <div style="font-size:10.5px; color:var(--muted); text-align:left;">
-                    Eslatma: brauzerdan haqiqiy CS2/Steam inventariga to‘g‘ridan-to‘g‘ri skin yuborish imkonsiz. Bu ro‘yxat faqat ID bo‘yicha o‘tkazma so‘rovini saqlaydi.
+                    Brauzerdan haqiqiy CS2/Steam inventariga to‘g‘ridan-to‘g‘ri skin yuborish imkonsiz. Bu ro‘yxat faqat ID bo‘yicha o‘tkazma so‘rovini saqlaydi.
                 </div>
                 <div class="transfer-list" id="transfer-list"></div>
             </div>
@@ -263,8 +314,21 @@
         <div id="sec-profile" class="section">
             <div class="sec-title" id="t-prof-title"></div>
             <div class="box-panel">
-                <div style="font-size:16px; font-weight:900; margin-bottom:4px;" id="t-player-name"></div>
-                <div style="font-size:11px; color:var(--muted); margin-bottom:12px;" id="t-rate-info"></div>
+                <div class="profile-top">
+                    <div class="avatar-wrap">
+                        <div class="avatar-img" id="avatar-box">👤</div>
+                        <button class="avatar-edit-btn" onclick="document.getElementById('avatar-input').click()" title="Rasm tanlash">✎</button>
+                        <input type="file" id="avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarUpload(this)">
+                    </div>
+                    <div style="flex:1; min-width:0;">
+                        <div style="font-size:15px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="t-player-name"></div>
+                        <div style="font-size:11px; color:var(--muted);" id="t-rate-info"></div>
+                        <div class="nick-row">
+                            <input type="text" id="nick-input" maxlength="24" placeholder="Nickname..." onkeydown="if(event.key==='Enter')saveNickname()">
+                            <button class="nick-save-btn" onclick="saveNickname()">Saqlash</button>
+                        </div>
+                    </div>
+                </div>
                 <div class="row-2">
                     <div class="stat-card"><div style="font-size:10px; color:var(--muted);" id="t-bal-lbl"></div><div style="font-size:13px; font-weight:900; color:var(--accent);" id="prof-bal"></div></div>
                     <div class="stat-card"><div style="font-size:10px; color:var(--muted);" id="t-inv-lbl"></div><div style="font-size:13px; font-weight:900; color:var(--green);" id="prof-inv"></div></div>
@@ -319,8 +383,8 @@
                     </select>
                 </div>
                 <div class="setting-row">
-                    <span style="font-size:12px; font-weight:700;">Ma'lumotlarni tozalash</span>
-                    <button class="btn-sell" onclick="resetSavedState()">Reset</button>
+                    <span style="font-size:12px; font-weight:700;" id="t-privacy-lbl"></span>
+                    <button class="toggle-btn" id="t-privacy-btn" onclick="document.getElementById('privacy-modal').classList.add('open')"></button>
                 </div>
             </div>
         </div>
@@ -329,7 +393,10 @@
     <!-- TRANSFER BY CS2 ID MODAL -->
     <div class="modal" id="transfer-modal">
         <div class="modal-card" style="text-align:left;">
-            <div style="font-size:14px; font-weight:900; margin-bottom:6px;">CS2 ID orqali o'tkazma (navbat)</div>
+            <div class="modal-head">
+                <div style="font-size:14px; font-weight:900;">CS2 ID orqali o'tkazma (navbat)</div>
+                <button class="modal-x" onclick="document.getElementById('transfer-modal').classList.remove('open')" aria-label="Yopish">✕</button>
+            </div>
             <div style="font-size:11px; color:var(--muted); margin-bottom:10px;">
                 O‘yinchining CS2 / Steam ID’sini kiriting (masalan: <code>76561198000000000</code>). Bu faqat lokal so‘rov yaratadi.
             </div>
@@ -342,23 +409,55 @@
         </div>
     </div>
 
-    <!-- CASE PREVIEW & ROULETTE MODALS -->
+    <!-- CASE PREVIEW MODAL -->
     <div class="modal" id="peek-modal">
         <div class="modal-card">
-            <div style="font-size:14px; font-weight:900; margin-bottom:2px;" id="peek-title"></div>
-            <div style="font-size:11px; color:var(--accent); font-weight:800; margin-bottom:8px;" id="peek-sub"></div>
+            <div class="modal-head">
+                <div>
+                    <div style="font-size:14px; font-weight:900; margin-bottom:2px;" id="peek-title"></div>
+                    <div style="font-size:11px; color:var(--accent); font-weight:800;" id="peek-sub"></div>
+                </div>
+                <button class="modal-x" onclick="document.getElementById('peek-modal').classList.remove('open')" aria-label="Yopish">✕</button>
+            </div>
             <div class="peek-grid" id="peek-grid"></div>
             <button class="btn-main" id="peek-close-btn" onclick="document.getElementById('peek-modal').classList.remove('open')"></button>
         </div>
     </div>
 
+    <!-- CASE OPENING ROULETTE MODAL -->
     <div class="modal" id="case-modal">
         <div class="modal-card">
-            <div style="font-size:14px; font-weight:900; margin-bottom:4px;" id="open-case-title"></div>
-            <div style="font-size:11px; color:var(--accent); font-weight:800; margin-bottom:8px;" id="open-case-price"></div>
+            <div class="modal-head">
+                <div>
+                    <div style="font-size:14px; font-weight:900; margin-bottom:2px;" id="open-case-title"></div>
+                    <div style="font-size:11px; color:var(--accent); font-weight:800;" id="open-case-price"></div>
+                </div>
+                <button class="modal-x" onclick="closeCaseModal()" aria-label="Yopish">✕</button>
+            </div>
             <div class="r-wrap"><div class="r-line"></div><div class="r-track" id="r-track"></div></div>
             <div id="open-case-result" style="font-size:12px; font-weight:800; color:var(--green); min-height:20px; margin-bottom:10px;"></div>
             <button class="btn-main" id="open-case-close-btn" onclick="closeCaseModal()"></button>
+        </div>
+    </div>
+
+    <!-- PRIVACY CERTIFICATE MODAL -->
+    <div class="modal" id="privacy-modal">
+        <div class="cert-card">
+            <button class="cert-x" onclick="document.getElementById('privacy-modal').classList.remove('open')" aria-label="Yopish">✕</button>
+            <div class="cert-head">
+                <div style="font-size:14px; font-weight:900;" id="t-priv-modal-title"></div>
+                <div class="cert-code">BULLCS2-TRUST-2026</div>
+            </div>
+            <div class="cert-body" id="t-priv-modal-body"></div>
+            <div class="blue-stamp-wrap">
+                <div class="blue-stamp">
+                    <b>BULLCS2</b>
+                    <span>VERIFIED</span>
+                    <small>OFFICIAL SEAL</small>
+                </div>
+            </div>
+            <div class="cert-tg" id="t-cert-tg"></div>
+            <button class="cert-reset-link" onclick="resetSavedState()">Lokal balans va inventarni tozalash</button>
         </div>
     </div>
 
@@ -391,7 +490,7 @@
 
         const I18N = {
             uz: {
-                nav: { market: "Do'kon", cases: "Keys", upgrade: "Upgrade", contract: "Shartnoma", inv: "Inventar", profile: "Profil" },
+                nav: { profile: "Profil", market: "Do'kon", cases: "Keys", upgrade: "Upgrade", contract: "Shartnoma", inv: "Inventar" },
                 loading: "🔄 CS2 to'liq bazasi yuklanmoqda...", loaded: (n) => `✅ Jami ${n} ta CS2 buyum yuklandi!`, loadErr: "⚠️ Internet aloqasini tekshiring.",
                 searchPh: "Qidirish: Dragon Lore, Karambit, Agent...", wearAll: "Sifat: Barchasi", wearFN: "FN (Yangi)", wearMW: "MW (Yaxshi)", wearFT: "FT (O'rtacha)", wearWW: "WW (Eskirgan)", wearBS: "BS (Juda eski)",
                 sortDef: "Saralash: Odatiy", sortAsc: "Arzondan qimmatga", sortDesc: "Qimmatdan arzonga", cats: { all: "Barchasi", skin: "Skinlar", knife: "Pichoq/Qo'lqop", agent: "Agentlar", sticker: "Stikerlar", crate: "Keyslar" },
@@ -405,13 +504,23 @@
                 cardTitle: "💳 To'lov qilish", cardDesc: "Promokod faqat karta orqali to'ldirganda +10% bonus beradi.", cardHolderPh: "ISM-FAMILIYA", cardNumPh: "KARTA RAQAM", cardExpPh: "MM/YY", cardCvvPh: "CVV/CVC", cardAmtPh: "SUMMA", cardPromoPh: "PROMOKOD",
                 promoNote: (link) => `Promokodlar mana shu Telegramdan olinadi: ${link}`, depositBtn: "TO'LOV QILISH", previewBonus: (b, bo, t) => `O'tkazma: ${b} + 10% bonus (${bo}) = ${t}`, previewNoBonus: (b) => `Jami tushadi: ${b}`,
                 settingsTitle: "⚙️ Sozlamalar", themeLbl: "Mavzu (Rejim)", themeDark: "🌙 Qorong'u", themeLight: "☀️ Kunduzgi", audioLbl: "Ovoz effektlari (Audio)", audioOn: "Yoqilgan", audioOff: "O'chirilgan",
-                langLbl: "Til va Valyuta", close: "Yopish", lowBal: "Balans yetarli emas!", bought: (n) => `${n} sotib olindi!`, sold: (p) => `+${p} sotildi!`, soldAll: (p) => `Barchasi +${p} ga sotildi!`,
+                langLbl: "Til va Valyuta", privacyLbl: "Maxfiylik siyosati", privacyBtn: "Ko'rish",
+                privTitle: "🔒 Ishonchlilik Sertifikati",
+                privBody: "BULLCS2 — shaffof platforma. Karta ma'lumotlaringiz himoyalanadi, balans va inventar aniq hisoblanadi.",
+                certTg: (link) => `Promokodlar mana shu Telegramdan olinadi: ${link}`,
+                close: "Yopish", lowBal: "Balans yetarli emas!", bought: (n) => `${n} sotib olindi!`, sold: (p) => `+${p} sotildi!`, soldAll: (p) => `Barchasi +${p} ga sotildi!`,
                 won: (n, p) => `Yutuq: ${n} (${p})!`, upgWin: (n) => `OMADLI UPGRADE! ${n} yutdingiz!`, upgLose: "Afsus, upgrade o'xshamadi...", upgNeedBoth: "Ikkala skinni ham tanlang!", upgMustBeHigher: "Maqsad skin tanlangan skindan qimmat bo'lishi kerak!",
                 conNeed3: "3 ta skin tanlang!", conDone: (n, p) => `Shartnoma: ${n} (${p}) tushdi!`, conDiff: (p) => `Farqi +${p} balansga qaytarildi!`,
                 badHolder: "Haqiqiy o'zbekcha yoki ruscha ism-familiya kiriting!", badCard: "Karta raqamini to'g'ri kiriting (16 raqam)!", badCardType: "Bunday karta turi mavjud emas!", badExp: "Karta amal qilish muddatini kiriting (MM/YY)!", badCvv: "VISA uchun CVV/CVC kiriting!", badAmt: "Summani kiriting!", depOk: (p) => `Hisobingizga +${p} qo'shildi!`, badPromo: "Noto'g'ri promokod!"
             },
-            ru: { nav: { market: "Маркет", cases: "Кейсы", upgrade: "Апгрейд", contract: "Контракт", inv: "Инвентарь", profile: "Профиль" }, loading: "🔄 Загрузка...", loaded: (n) => `✅ ${n} предметов!`, loadErr: "⚠️ Проверьте интернет.", searchPh: "Поиск...", wearAll: "Износ: Все", wearFN: "FN", wearMW: "MW", wearFT: "FT", wearWW: "WW", wearBS: "BS", sortDef: "Сортировка", sortAsc: "Дешёвые", sortDesc: "Дорогие", cats: { all: "Все", skin: "Скины", knife: "Ножи", agent: "Агенты", sticker: "Наклейки", crate: "Кейсы" }, found: (n) => `Найдено: ${n}`, loadMore: "Ещё (+40)", buy: "Купить", peek: "Внутри", open: "Открыть", sell: "Продать", sellAll: "Продать всё", caseTitle: "📦 Кейсы", peekSub: (p, n) => `${p} • ${n}`, upgTitle: "⚡ Апгрейд", upgFromPh: "Скин", upgToPh: "Цель", chance: "ШАНС", upgBtn: "АПГРЕЙД", upgStep1: "1. Скин:", upgStep2: "2. Цель:", noItems: "Пусто", noHigherSkin: "Нет", spinning: "...", conTitle: "📜 Контракт", conSum: (p) => `${p}`, conBtn: "ПОДПИСАТЬ", conPick: "3 скина:", slot: (i) => `${i}`, invTitle: (n) => `🎒 Инвентарь (${n})`, profTitle: "👤 Профиль", playerName: "Игрок", balLbl: "Баланс", invLbl: "Инвентарь", pcs: (n) => `${n}`, cardTitle: "💳 Оплата", cardDesc: "+10% бонус", cardHolderPh: "ИМЯ", cardNumPh: "КАРТА", cardExpPh: "MM/YY", cardCvvPh: "CVV", cardAmtPh: "СУММА", cardPromoPh: "ПРОМО", promoNote: (l) => l, depositBtn: "ОПЛАТИТЬ", previewBonus: (b, bo, t) => `${t}`, previewNoBonus: (b) => `${b}`, settingsTitle: "⚙️ Настройки", themeLbl: "Тема", themeDark: "🌙", themeLight: "☀️", audioLbl: "Звук", audioOn: "Вкл", audioOff: "Выкл", langLbl: "Язык", close: "Закрыть", lowBal: "Мало средств!", bought: (n) => `${n}`, sold: (p) => `+${p}`, soldAll: (p) => `+${p}`, won: (n, p) => `${n}`, upgWin: (n) => `${n}`, upgLose: "Неудача", upgNeedBoth: "Выберите", upgMustBeHigher: "Дороже", conNeed3: "3 шт", conDone: (n, p) => `${n}`, conDiff: (p) => `+${p}`, badHolder: "Имя", badCard: "Карта", badCardType: "Тип", badExp: "MM/YY", badCvv: "CVV", badAmt: "Сумма", depOk: (p) => `+${p}`, badPromo: "Промо" },
-            en: { nav: { market: "Market", cases: "Cases", upgrade: "Upgrade", contract: "Contract", inv: "Inventory", profile: "Profile" }, loading: "🔄 Loading...", loaded: (n) => `✅ ${n} items!`, loadErr: "⚠️ Check internet.", searchPh: "Search...", wearAll: "Wear: All", wearFN: "FN", wearMW: "MW", wearFT: "FT", wearWW: "WW", wearBS: "BS", sortDef: "Sort", sortAsc: "Low-High", sortDesc: "High-Low", cats: { all: "All", skin: "Skins", knife: "Knives", agent: "Agents", sticker: "Stickers", crate: "Cases" }, found: (n) => `Found: ${n}`, loadMore: "More (+40)", buy: "Buy", peek: "Inside", open: "Open", sell: "Sell", sellAll: "Sell All", caseTitle: "📦 Cases", peekSub: (p, n) => `${p} • ${n}`, upgTitle: "⚡ Upgrade", upgFromPh: "Skin", upgToPh: "Target", chance: "CHANCE", upgBtn: "UPGRADE", upgStep1: "1. Skin:", upgStep2: "2. Target:", noItems: "Empty", noHigherSkin: "None", spinning: "...", conTitle: "📜 Contract", conSum: (p) => `${p}`, conBtn: "SIGN", conPick: "3 items:", slot: (i) => `${i}`, invTitle: (n) => `🎒 Inventory (${n})`, profTitle: "👤 Profile", playerName: "Player", balLbl: "Balance", invLbl: "Inventory", pcs: (n) => `${n}`, cardTitle: "💳 Payment", cardDesc: "+10% bonus", cardHolderPh: "NAME", cardNumPh: "CARD", cardExpPh: "MM/YY", cardCvvPh: "CVV", cardAmtPh: "AMOUNT", cardPromoPh: "PROMO", promoNote: (l) => l, depositBtn: "PAY", previewBonus: (b, bo, t) => `${t}`, previewNoBonus: (b) => `${b}`, settingsTitle: "⚙️ Settings", themeLbl: "Theme", themeDark: "🌙", themeLight: "☀️", audioLbl: "Audio", audioOn: "On", audioOff: "Off", langLbl: "Language", close: "Close", lowBal: "Low balance!", bought: (n) => `${n}`, sold: (p) => `+${p}`, soldAll: (p) => `+${p}`, won: (n, p) => `${n}`, upgWin: (n) => `${n}`, upgLose: "Failed", upgNeedBoth: "Pick both", upgMustBeHigher: "Must be higher", conNeed3: "Pick 3", conDone: (n, p) => `${n}`, conDiff: (p) => `+${p}`, badHolder: "Name", badCard: "Card", badCardType: "Type", badExp: "MM/YY", badCvv: "CVV", badAmt: "Amount", depOk: (p) => `+${p}`, badPromo: "Promo" }
+            ru: {
+                nav: { profile: "Профиль", market: "Маркет", cases: "Кейсы", upgrade: "Апгрейд", contract: "Контракт", inv: "Инвентарь" },
+                loading: "🔄 Загрузка...", loaded: (n) => `✅ ${n} предметов!`, loadErr: "⚠️ Проверьте интернет.", searchPh: "Поиск...", wearAll: "Износ: Все", wearFN: "FN", wearMW: "MW", wearFT: "FT", wearWW: "WW", wearBS: "BS", sortDef: "Сортировка", sortAsc: "Дешёвые", sortDesc: "Дорогие", cats: { all: "Все", skin: "Скины", knife: "Ножи", agent: "Агенты", sticker: "Наклейки", crate: "Кейсы" }, found: (n) => `Найдено: ${n}`, loadMore: "Ещё (+40)", buy: "Купить", peek: "Внутри", open: "Открыть", sell: "Продать", sellAll: "Продать всё", caseTitle: "📦 Кейсы", peekSub: (p, n) => `${p} • ${n}`, upgTitle: "⚡ Апгрейд", upgFromPh: "Скин", upgToPh: "Цель", chance: "ШАНС", upgBtn: "АПГРЕЙД", upgStep1: "1. Скин:", upgStep2: "2. Цель:", noItems: "Пусто", noHigherSkin: "Нет", spinning: "...", conTitle: "📜 Контракт", conSum: (p) => `${p}`, conBtn: "ПОДПИСАТЬ", conPick: "3 скина:", slot: (i) => `${i}`, invTitle: (n) => `🎒 Инвентарь (${n})`, profTitle: "👤 Профиль", playerName: "Игрок", balLbl: "Баланс", invLbl: "Инвентарь", pcs: (n) => `${n}`, cardTitle: "💳 Оплата", cardDesc: "+10% бонус", cardHolderPh: "ИМЯ", cardNumPh: "КАРТА", cardExpPh: "MM/YY", cardCvvPh: "CVV", cardAmtPh: "СУММА", cardPromoPh: "ПРОМО", promoNote: (l) => l, depositBtn: "ОПЛАТИТЬ", previewBonus: (b, bo, t) => `${t}`, previewNoBonus: (b) => `${b}`, settingsTitle: "⚙️ Настройки", themeLbl: "Тема", themeDark: "🌙", themeLight: "☀️", audioLbl: "Звук", audioOn: "Вкл", audioOff: "Выкл", langLbl: "Язык", privacyLbl: "Конфиденциальность", privacyBtn: "Открыть", privTitle: "🔒 Сертификат", privBody: "BULLCS2 — надёжная платформа. Баланс и инвентарь учитываются точно.", certTg: (l) => l, close: "Закрыть", lowBal: "Мало средств!", bought: (n) => `${n}`, sold: (p) => `+${p}`, soldAll: (p) => `+${p}`, won: (n, p) => `${n}`, upgWin: (n) => `${n}`, upgLose: "Неудача", upgNeedBoth: "Выберите", upgMustBeHigher: "Дороже", conNeed3: "3 шт", conDone: (n, p) => `${n}`, conDiff: (p) => `+${p}`, badHolder: "Имя", badCard: "Карта", badCardType: "Тип", badExp: "MM/YY", badCvv: "CVV", badAmt: "Сумма", depOk: (p) => `+${p}`, badPromo: "Промо"
+            },
+            en: {
+                nav: { profile: "Profile", market: "Market", cases: "Cases", upgrade: "Upgrade", contract: "Contract", inv: "Inventory" },
+                loading: "🔄 Loading...", loaded: (n) => `✅ ${n} items!`, loadErr: "⚠️ Check internet.", searchPh: "Search...", wearAll: "Wear: All", wearFN: "FN", wearMW: "MW", wearFT: "FT", wearWW: "WW", wearBS: "BS", sortDef: "Sort", sortAsc: "Low-High", sortDesc: "High-Low", cats: { all: "All", skin: "Skins", knife: "Knives", agent: "Agents", sticker: "Stickers", crate: "Cases" }, found: (n) => `Found: ${n}`, loadMore: "More (+40)", buy: "Buy", peek: "Inside", open: "Open", sell: "Sell", sellAll: "Sell All", caseTitle: "📦 Cases", peekSub: (p, n) => `${p} • ${n}`, upgTitle: "⚡ Upgrade", upgFromPh: "Skin", upgToPh: "Target", chance: "CHANCE", upgBtn: "UPGRADE", upgStep1: "1. Skin:", upgStep2: "2. Target:", noItems: "Empty", noHigherSkin: "None", spinning: "...", conTitle: "📜 Contract", conSum: (p) => `${p}`, conBtn: "SIGN", conPick: "3 items:", slot: (i) => `${i}`, invTitle: (n) => `🎒 Inventory (${n})`, profTitle: "👤 Profile", playerName: "Player", balLbl: "Balance", invLbl: "Inventory", pcs: (n) => `${n}`, cardTitle: "💳 Payment", cardDesc: "+10% bonus", cardHolderPh: "NAME", cardNumPh: "CARD", cardExpPh: "MM/YY", cardCvvPh: "CVV", cardAmtPh: "AMOUNT", cardPromoPh: "PROMO", promoNote: (l) => l, depositBtn: "PAY", previewBonus: (b, bo, t) => `${t}`, previewNoBonus: (b) => `${b}`, settingsTitle: "⚙️ Settings", themeLbl: "Theme", themeDark: "🌙", themeLight: "☀️", audioLbl: "Audio", audioOn: "On", audioOff: "Off", langLbl: "Language", privacyLbl: "Privacy Policy", privacyBtn: "View", privTitle: "🔒 Certificate", privBody: "BULLCS2 is a reliable platform. Balance and inventory stay tracked.", certTg: (l) => l, close: "Close", lowBal: "Low balance!", bought: (n) => `${n}`, sold: (p) => `+${p}`, soldAll: (p) => `+${p}`, won: (n, p) => `${n}`, upgWin: (n) => `${n}`, upgLose: "Failed", upgNeedBoth: "Pick both", upgMustBeHigher: "Must be higher", conNeed3: "Pick 3", conDone: (n, p) => `${n}`, conDiff: (p) => `+${p}`, badHolder: "Name", badCard: "Card", badCardType: "Type", badExp: "MM/YY", badCvv: "CVV", badAmt: "Amount", depOk: (p) => `+${p}`, badPromo: "Promo"
+            }
         };
 
         const DEPOSIT_PROMO = 'BULL10';
@@ -419,13 +528,14 @@
         const RAR_COLOR = { gold:'#ffd700', red:'#ff4655', pink:'#d32ce6', purple:'#8847ff', blue:'#4b69ff' };
 
         let lang = 'uz', isLight = false, audioEnabled = true, audioVolume = 0.85;
+        let nickname = "O'yinchi", avatarDataUrl = '';
         let ALL_ITEMS = [], CASE_SHOP = [], FILTERED = [], renderLimit = 40, currentCat = 'all';
         let balance = 0.00, inventory = [], transfers = [], contractPicks = [], upgFromIdx = null, upgToId = null, spinning = false, detectedBrand = 'CARD';
 
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    balance, inventory, transfers, lang, isLight, audioEnabled, audioVolume
+                    balance, inventory, transfers, nickname, avatarDataUrl, lang, isLight, audioEnabled, audioVolume
                 }));
             } catch (e) {}
         }
@@ -438,6 +548,8 @@
                 if (typeof d.balance === 'number') balance = d.balance;
                 if (Array.isArray(d.inventory)) inventory = d.inventory;
                 if (Array.isArray(d.transfers)) transfers = d.transfers;
+                if (typeof d.nickname === 'string' && d.nickname.trim()) nickname = d.nickname.trim();
+                if (typeof d.avatarDataUrl === 'string') avatarDataUrl = d.avatarDataUrl;
                 if (d.lang && RATES[d.lang]) lang = d.lang;
                 isLight = !!d.isLight;
                 if (typeof d.audioEnabled === 'boolean') audioEnabled = d.audioEnabled;
@@ -448,7 +560,60 @@
         function resetSavedState() {
             localStorage.removeItem(STORAGE_KEY);
             balance = 0; inventory = []; transfers = []; contractPicks = []; upgFromIdx = null; upgToId = null;
-            updateUI(); renderInv(); renderContract(); renderUpgradeLists(); showToast('Saqlangan ma’lumotlar tozalandi');
+            nickname = "O'yinchi"; avatarDataUrl = '';
+            document.getElementById('privacy-modal').classList.remove('open');
+            renderProfileIdentity(); updateUI(); renderInv(); renderContract(); renderUpgradeLists();
+            showToast('Lokal ma’lumotlar tozalandi');
+        }
+
+        function renderProfileIdentity() {
+            document.getElementById('t-player-name').innerText = nickname;
+            const nickInput = document.getElementById('nick-input');
+            if (document.activeElement !== nickInput) nickInput.value = nickname;
+            const box = document.getElementById('avatar-box');
+            if (avatarDataUrl) {
+                box.innerHTML = `<img src="${avatarDataUrl}" alt="Avatar">`;
+            } else {
+                const initial = nickname.trim().charAt(0).toUpperCase() || '👤';
+                box.innerHTML = initial;
+            }
+        }
+
+        function saveNickname() {
+            const val = document.getElementById('nick-input').value.trim();
+            if (!val) return showToast('Nickname bo‘sh bo‘lmasin!', '#ff4655');
+            nickname = val.slice(0, 24);
+            saveState();
+            renderProfileIdentity();
+            playSound(640, 0.07);
+            showToast('Nickname saqlandi');
+        }
+
+        function handleAvatarUpload(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) return showToast('Faqat rasm tanlang!', '#ff4655');
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const size = 256;
+                    canvas.width = size; canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    const scale = Math.max(size / img.width, size / img.height);
+                    const w = img.width * scale, h = img.height * scale;
+                    ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+                    avatarDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    saveState();
+                    renderProfileIdentity();
+                    playSound(760, 0.09);
+                    showToast('Avatar yangilandi');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            input.value = '';
         }
 
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -540,7 +705,7 @@
 
             document.getElementById('t-con-title').innerText = t.conTitle; document.getElementById('t-con-btn').innerText = t.conBtn; document.getElementById('t-con-pick').innerText = t.conPick; document.getElementById('t-sell-all').innerText = t.sellAll;
 
-            document.getElementById('t-prof-title').innerText = t.profTitle; document.getElementById('t-player-name').innerText = t.playerName; document.getElementById('t-rate-info').innerText = RATES[lang].label;
+            document.getElementById('t-prof-title').innerText = t.profTitle; document.getElementById('t-rate-info').innerText = RATES[lang].label;
             document.getElementById('t-bal-lbl').innerText = t.balLbl; document.getElementById('t-inv-lbl').innerText = t.invLbl; document.getElementById('t-card-title').innerText = t.cardTitle; document.getElementById('t-card-desc').innerText = t.cardDesc;
             document.getElementById('card-holder').placeholder = t.cardHolderPh; document.getElementById('card-num').placeholder = t.cardNumPh; document.getElementById('card-exp').placeholder = t.cardExpPh;
             document.getElementById('card-cvv').placeholder = t.cardCvvPh; document.getElementById('card-amount').placeholder = t.cardAmtPh; document.getElementById('card-promo').placeholder = t.cardPromoPh;
@@ -550,8 +715,11 @@
             document.getElementById('theme-btn').innerText = isLight ? t.themeLight : t.themeDark; document.getElementById('t-audio-lbl').innerText = t.audioLbl;
             document.getElementById('audio-btn').innerText = audioEnabled ? t.audioOn : t.audioOff; document.getElementById('audio-btn').classList.toggle('on', audioEnabled);
             document.getElementById('t-lang-lbl').innerText = t.langLbl;
+            document.getElementById('t-privacy-lbl').innerText = t.privacyLbl; document.getElementById('t-privacy-btn').innerText = t.privacyBtn;
+            document.getElementById('t-priv-modal-title').innerText = t.privTitle; document.getElementById('t-priv-modal-body').innerText = t.privBody;
+            document.getElementById('t-cert-tg').innerHTML = t.certTg(tgLink);
 
-            updateUI(); syncCardPreview(); calcDepositPreview();
+            renderProfileIdentity(); updateUI(); syncCardPreview(); calcDepositPreview();
             if (ALL_ITEMS.length) { resetAndRender(); renderCaseShop(); renderInv(); renderContract(); renderUpgradeLists(); }
             else { renderInv(); }
         }
@@ -592,7 +760,7 @@
             if (tab === 'inv') renderInv();
             if (tab === 'contract') renderContract();
             if (tab === 'upgrade') renderUpgradeLists();
-            if (tab === 'profile') updateUI();
+            if (tab === 'profile') { renderProfileIdentity(); updateUI(); }
         }
         function setCat(cat, el) { currentCat = cat; document.querySelectorAll('#cat-chips .chip').forEach(c => c.classList.remove('active')); el.classList.add('active'); resetAndRender(); }
 
