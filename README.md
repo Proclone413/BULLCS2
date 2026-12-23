@@ -1,1 +1,1 @@
-# cs2-shop
+BULLCS2
